@@ -129,6 +129,22 @@ fn signer_service_api_inner(command: JsonCommandRequest) -> Result<JsonCommandRe
                 ))
             }
         },
+        JsonCommandRequest::sign_tx_with_raw_keys {
+            spend_private_key,
+            view_private_key,
+            unsigned_tx_proposal,
+        } => {
+            let signed_tx = service::sign_tx_with_raw_keys(
+                &spend_private_key,
+                &view_private_key,
+                (&unsigned_tx_proposal)
+                    .try_into()
+                    .map_err(|e: String| anyhow!(e))?,
+            )?;
+            JsonCommandResponse::sign_tx {
+                tx_proposal: (&signed_tx).try_into().map_err(|e: String| anyhow!(e))?,
+            }
+        }
         JsonCommandRequest::sign_tx_blueprint {
             mnemonic,
             bip39_entropy,

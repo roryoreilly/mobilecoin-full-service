@@ -4660,6 +4660,7 @@ dependencies = [
  "hex",
  "log",
  "mc-account-keys",
+ "mc-api",
  "mc-common",
  "mc-core",
  "mc-core-types",
@@ -4667,9 +4668,11 @@ dependencies = [
  "mc-crypto-ring-signature",
  "mc-crypto-ring-signature-signer",
  "mc-transaction-core",
+ "mc-transaction-extra",
  "mc-transaction-summary",
  "mc-util-repr-bytes",
  "mc-util-serial",
+ "rand 0.8.5",
  "rand_core 0.6.4",
  "serde",
  "serde_json",
@@ -5320,6 +5323,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9cf5f9dd3933bd50a9e1f149ec995f39ae2c496d31fd772c1fd45ebc27e902b0"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "offline-signer"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap 4.5.1",
+ "hex",
+ "mc-account-keys",
+ "mc-crypto-keys",
+ "mc-crypto-ring-signature-signer",
+ "mc-transaction-core",
+ "mc-transaction-extra",
+ "mc-util-serial",
+ "rand 0.8.5",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

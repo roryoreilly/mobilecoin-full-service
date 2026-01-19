@@ -1,0 +1,19 @@
+[package]
+name = "offline-signer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mc-account-keys = { path = "../../mobilecoin/account-keys" }
+mc-crypto-keys = { path = "../../mobilecoin/crypto/keys", default-features = false }
+mc-crypto-ring-signature-signer = { path = "../../mobilecoin/crypto/ring-signature/signer" }
+mc-transaction-core = { path = "../../mobilecoin/transaction/core" }
+mc-transaction-extra = { path = "../../mobilecoin/transaction/extra" }
+mc-util-serial = { path = "../../mobilecoin/util/serial", default-features = false }
+
+anyhow = "1.0"
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"

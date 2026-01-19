@@ -4,6 +4,7 @@ use anyhow::{anyhow, Result};
 use bip39::{Language, Mnemonic, MnemonicType};
 use mc_account_keys::AccountKey;
 use mc_core::{account::Account, slip10::Slip10KeyGenerator};
+use mc_crypto_keys::RistrettoPrivate;
 use mc_full_service::service::{
     models::{
         transaction_memo::TransactionMemoSignerCredentials,
@@ -159,4 +160,36 @@ pub fn sign_tx_blueprint(
 fn get_account_from_mnemonic(mnemonic: Mnemonic) -> Account {
     let slip_10_key = mnemonic.derive_slip10_key(0);
     Account::from(&slip_10_key)
+}
+
+/// Sign a transaction using raw private keys (hex-encoded).
+/// This is useful when you have raw keys but no mnemonic/entropy.
+pub fn sign_tx_with_raw_keys(
+    spend_private_key_hex: &str,
+    view_private_key_hex: &str,
+    unsigned_tx_proposal: UnsignedTxProposal,
+) -> Result<TxProposal> {
+    // Decode spend private key
+    let mut spend_bytes = [0u8; 32];
+    hex::decode_to_slice(spend_private_key_hex, &mut spend_bytes)
+        .map_err(|e| anyhow!("Invalid spend_private_key hex: {}", e))?;
+    let spend_private_key: RistrettoPrivate = (&spend_bytes)
+        .try_into()
+        .map_err(|_| anyhow!("Invalid spend_private_key bytes"))?;
+
+    // Decode view private key
+    let mut view_bytes = [0u8; 32];
+    hex::decode_to_slice(view_private_key_hex, &mut view_bytes)
+        .map_err(|e| anyhow!("Invalid view_private_key hex: {}", e))?;
+    let view_private_key: RistrettoPrivate = (&view_bytes)
+        .try_into()
+        .map_err(|_| anyhow!("Invalid view_private_key bytes"))?;
+
+    // Create account key from raw keys
+    let account_key = AccountKey::new(&spend_private_key, &view_private_key);
+
+    // Sign the transaction
+    unsigned_tx_proposal
+        .sign_with_local_signer(&account_key)
+        .map_err(|e| anyhow!(e))
 }

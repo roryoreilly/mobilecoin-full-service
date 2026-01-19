@@ -9,6 +9,7 @@ members = [
     "validator/api",
     "validator/connection",
     "validator/service",
+    "tools/offline_signer",
 ]
 exclude = ["ledger-mob", "mobilecoin"]
 

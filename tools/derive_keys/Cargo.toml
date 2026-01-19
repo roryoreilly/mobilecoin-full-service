@@ -1,0 +1,10 @@
+[package]
+name = "derive_keys"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "precomputed-tables", "zeroize"] }
+hex = "0.4"

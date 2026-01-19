@@ -43,6 +43,14 @@ pub enum JsonCommandRequest {
         bip39_entropy: Option<String>,
         unsigned_tx_proposal: UnsignedTxProposal,
     },
+    /// Sign a transaction using raw private keys (hex-encoded).
+    /// Use this when you have spend_private_key and view_private_key but no
+    /// mnemonic.
+    sign_tx_with_raw_keys {
+        spend_private_key: String,
+        view_private_key: String,
+        unsigned_tx_proposal: UnsignedTxProposal,
+    },
     sign_tx_blueprint {
         mnemonic: Option<String>,
         bip39_entropy: Option<String>,
